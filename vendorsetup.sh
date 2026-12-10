@@ -30,8 +30,8 @@ fi
 
 KASUMI_TUURU_SCRIPT="external/tuuru/kasumi-no-tuuru/kasumi-no-tuuru.sh"
 
-if [ -f $XKASUMI_TUURU_SCRIPT ]; then
-    source $KASUMI_TUURU_SCRIPT
+if [ -f "$KASUMI_TUURU_SCRIPT" ]; then
+    source "$KASUMI_TUURU_SCRIPT"
 fi
 
 if [ -z "$TOP" ]; then
