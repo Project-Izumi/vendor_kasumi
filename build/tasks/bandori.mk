@@ -16,8 +16,12 @@
 
 # -----------------------------------------------------------------
 # Lineage OTA update package
+ifeq ($(TARGET_PRODUCT),izumi_ocean)
+.PHONY: bandori
+bandori: izumi
+else
 
-LINEAGE_TARGET_PACKAGE := $(PRODUCT_OUT)/Kasumi-$(LINEAGE_VERSION).zip
+LINEAGE_TARGET_PACKAGE := $(PRODUCT_OUT)/Izumi-$(LINEAGE_VERSION).zip
 
 MD5 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/md5sum
 SHA256 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/sha256sum
@@ -31,30 +35,30 @@ ifneq ($(TARGET_NO_ENFORCE_SIGNING),true)
 bandori: $(INTERNAL_OTA_PACKAGE_TARGET) otatools target-files-package
 	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(LINEAGE_TARGET_PACKAGE)
 	$(hide) mv $(LINEAGE_TARGET_PACKAGE) $(LINEAGE_TARGET_PACKAGE).unsigned
-	$(hide) $(HOST_OUT)/bin/sign_target_files_apks -o -d vendor/priv $(PRODUCT_OUT)/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip $(PRODUCT_OUT)/signed-target_files.zip >&2
-	$(hide) $(HOST_OUT)/bin/ota_from_target_files -k vendor/priv/releasekey --block --backup=true $(PRODUCT_OUT)/signed-target_files.zip $(LINEAGE_TARGET_PACKAGE) >&2
+	$(hide) $(HOST_OUT)/bin/sign_target_files_apks -o -d $(IZUMI_SIGNING_DIR) $(PRODUCT_OUT)/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip $(PRODUCT_OUT)/signed-target_files.zip >&2
+	$(hide) $(HOST_OUT)/bin/ota_from_target_files -k $(IZUMI_SIGNING_DIR)/releasekey --block --backup=true $(PRODUCT_OUT)/signed-target_files.zip $(LINEAGE_TARGET_PACKAGE) >&2
 	$(hide) $(MD5) $(LINEAGE_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(LINEAGE_TARGET_PACKAGE).md5sum
 	$(hide) $(SHA256) $(LINEAGE_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(LINEAGE_TARGET_PACKAGE).sha256sum
-	@echo "//          Project Kasumi          //" >&2
-	@echo "// PoPiPa, PiPoPa, PoPiPaPaPiPoPa~! //" >&2
+	@echo "//          Project Izumi           //" >&2
+	@echo "// Android 11 • Konata //" >&2
 	@echo "" >&2
 	@echo "Package Complete: $(LINEAGE_TARGET_PACKAGE)" >&2
 	@echo "" >&2
-	@echo "To get started, get your custom recovery up and slap this ROM in!" >&2
-	@echo "Based on Project Materium, brought to you by Yuki (@yukiqt) and Beru Kobayashi (@windowz414)." >&2
+	@echo "Follow the installation instructions for your device." >&2
+	@echo "Based on Project Kasumi and Project Materium. Upstream credits include Yuki (@yukiqt) and Beru Kobayashi (@windowz414)." >&2
 else
 # Builds that can't be signed must have signature enforcement disabled using the flag above.
 bandori: $(INTERNAL_OTA_PACKAGE_TARGET)
 	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(LINEAGE_TARGET_PACKAGE)
 	$(hide) $(MD5) $(LINEAGE_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(LINEAGE_TARGET_PACKAGE).md5sum
 	$(hide) $(SHA256) $(LINEAGE_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(LINEAGE_TARGET_PACKAGE).sha256sum
-	@echo "//          Project Kasumi          //" >&2
-	@echo "// PoPiPa, PiPoPa, PoPiPaPaPiPoPa~! //" >&2
+	@echo "//          Project Izumi           //" >&2
+	@echo "// Android 11 • Konata //" >&2
 	@echo "" >&2
 	@echo "Package Complete: $(LINEAGE_TARGET_PACKAGE)" >&2
 	@echo "" >&2
-	@echo "To get started, get your custom recovery up and slap this ROM in!" >&2
-	@echo "Based on Project Materium, brought to you by Yuki (@yukiqt) and Beru Kobayashi (@windowz414)." >&2
+	@echo "Follow the installation instructions for your device." >&2
+	@echo "Based on Project Kasumi and Project Materium. Upstream credits include Yuki (@yukiqt) and Beru Kobayashi (@windowz414)." >&2
 endif
 else
 # Builds that aren't marked as official aren't required to be signed.
@@ -62,11 +66,13 @@ bandori: $(INTERNAL_OTA_PACKAGE_TARGET)
 	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(LINEAGE_TARGET_PACKAGE)
 	$(hide) $(MD5) $(LINEAGE_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(LINEAGE_TARGET_PACKAGE).md5sum
 	$(hide) $(SHA256) $(LINEAGE_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(LINEAGE_TARGET_PACKAGE).sha256sum
-	@echo "//          Project Kasumi          //" >&2
-	@echo "// PoPiPa, PiPoPa, PoPiPaPaPiPoPa~! //" >&2
+	@echo "//          Project Izumi           //" >&2
+	@echo "// Android 11 • Konata //" >&2
 	@echo "" >&2
 	@echo "Package Complete: $(LINEAGE_TARGET_PACKAGE)" >&2
 	@echo "" >&2
-	@echo "To get started, get your custom recovery up and slap this ROM in!" >&2
-	@echo "Based on Project Materium, brought to you by Yuki (@yukiqt) and Beru Kobayashi (@windowz414)." >&2
+	@echo "Follow the installation instructions for your device." >&2
+	@echo "Based on Project Kasumi and Project Materium. Upstream credits include Yuki (@yukiqt) and Beru Kobayashi (@windowz414)." >&2
+endif
+
 endif

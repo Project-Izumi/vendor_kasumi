@@ -47,7 +47,7 @@ DEBUG = True
 custom_local_manifest = ".repo/local_manifests/default.xml"
 custom_default_revision = "kasumi-v1"
 custom_github_revision = "lineage-18.1"
-custom_dependencies = "kasumi.dependencies"
+custom_dependencies = "izumi.dependencies"
 org_manifest = "devices"  # leave empty if org is provided in manifest
 org_display = "Kasumi-Devices"  # needed for displaying
 
@@ -154,10 +154,10 @@ def get_revision(manifest=None, p="build"):
 
 
 def get_from_manifest(device_name):
-    if os.path.exists(custom_local_manifest):
-        man = load_manifest(custom_local_manifest)
+    for manifest in (custom_local_manifest, get_manifest_path()):
+        man = load_manifest(manifest)
         for local_path in man.findall("project"):
-            lp = local_path.get("path").strip('/')
+            lp = local_path.get("path", "").strip('/')
             if lp.startswith("device/") and lp.endswith("/" + device_name):
                 return lp
     return None
@@ -241,6 +241,8 @@ def fetch_dependencies(repo_path, fallback_branch=None):
     print('Looking for dependencies')
 
     dep_p = '/'.join((repo_path, custom_dependencies))
+    if not os.path.exists(dep_p):
+        dep_p = os.path.join(repo_path, "kasumi.dependencies")
     if os.path.exists(dep_p):
         with open(dep_p) as dep_f:
             dependencies = json.load(dep_f)
@@ -311,7 +313,7 @@ def detect_revision(repo):
 
 
 def main():
-    global DEBUG
+    global DEBUG, org_display, custom_default_revision
     try:
         depsonly = bool(sys.argv[2] in ['true', 1])
     except IndexError:
@@ -321,6 +323,9 @@ def main():
         DEBUG = True
 
     product = sys.argv[1]
+    if product.startswith("izumi_"):
+        org_display = "Project-Izumi"
+        custom_default_revision = "izumi-11"
     device = product[product.find("_") + 1:] or product
 
     if depsonly:
@@ -367,6 +372,9 @@ def main():
         repo_path = "device/%s/%s" % (manufacturer, device)
         adding = [{'repository': repo_name, 'target_path': repo_path}]
 
+        if product.startswith("izumi_"):
+            adding[0].update(repository=repository["full_name"], remote="github",
+                             branch=fallback_branch or custom_default_revision)
         add_to_manifest(adding, fallback_branch)
 
         print("Syncing repository to retrieve project.")

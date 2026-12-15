@@ -1,18 +1,13 @@
-<div align="center">
-<h1>Project Kasumi</h1>
-</br>
-<strong><i> Another weebified custom ROM aiming to be a home for weebs. </i></strong>
-</br>
-<i> Based on Project Materium - Optimized LineageOS-based Android aftermarket firmware with extra features, developed by people all over the world. </i>
-</br>
+# Project Izumi • Android 11 vendor configuration
 
-Getting started
----------------
-To get started with Android/Project Kasumi, you'll need to get
-familiar with [Repo](https://source.android.com/source/using-repo.html) and [Version Control with Git](https://source.android.com/source/version-control.html).
-  
-Credits
--------
+This tree provides shared product configuration and build tools. Izumi
+artwork and branding live in [vendor_izumi](https://github.com/Project-Izumi/vendor_izumi/tree/izumi-11-ocean).
+Use the [Ocean build instructions](https://github.com/Project-Izumi/manifest/blob/izumi-11/OCEAN.md)
+and select `izumi_ocean-userdebug`.
+
+## Credits
+
+- [Project Kasumi](https://github.com/ProjectKasumi) — original vendor configuration and build tools
 - [**Project Materium**](https://github.com/ProjectMaterium)
 - [**LineageOS**](https://github.com/LineageOS)
 - [**LineageOSMod**](https://github.com/LineageOSMod)
@@ -31,27 +26,3 @@ Credits
 - [**Project Sakura**](https://github.com/ProjectSakura)
 - [**Weeb Projekt**](https://github.com/WeebProjekt)
 - [**Wave Project**](https://github.com/Wave-Project)
-*********
-<a href="https://twitter.com/ProjectKasumi_">
-<img src="https://img.shields.io/badge/Twitter-blue?style=for-the-badge">
-</a>
-<a href="https://t.me/ProjectKasumi">
-<img src="https://img.shields.io/badge/Telegram-Chat-green?style=for-the-badge">
-</a>
-
-To initialize your local repository using your trees, use a command like this:  
-```
-repo init --depth=1 -u git://github.com/ProjectKasumi/android.git -b kasumi-v1
-```
-Then to sync up:
-```
-repo sync
-```
-And to start build:
-```
-. build/envsetup.sh
-lunch kasumi_<devicecodename>-userdebug
-mka bandori
-```
-
-Also remember to check [build flags](https://github.com/ProjectKasumi/android_build_flags) for customizing your build further (E.g. shipping with Google Sans font by default).

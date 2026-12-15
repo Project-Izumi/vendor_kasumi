@@ -28,17 +28,9 @@ if [ -z "$CUSTOM_VENDOR_DIR" ]; then
     export CUSTOM_VENDOR_DIR="$script_dir"
 fi
 
-KASUMI_TUURU_SCRIPT="external/tuuru/kasumi-no-tuuru/kasumi-no-tuuru.sh"
-
-if [ -f "$KASUMI_TUURU_SCRIPT" ]; then
-    source "$KASUMI_TUURU_SCRIPT"
-fi
-
+# Use the standard build commands. Upstream helpers are available manually.
 if [ -z "$TOP" ]; then
     export TOP="$(pwd)"
 fi
-
 export CUSTOM_VENDOR_DIR="$(realpath --relative-to="$TOP" "$CUSTOM_VENDOR_DIR")"
-
-export ROM_VERSION="$( (xmlstarlet sel -t -v "/manifest/remote[@name='kasumi']/@revision" "$TOP/.repo/manifests/default.xml" | sed -e 's/refs\/heads\///') || \
-                        (repo branch | grep '^\*' | awk '{ print $2 }') )"
+export ROM_VERSION="izumi-11"

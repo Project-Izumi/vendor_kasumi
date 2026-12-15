@@ -55,7 +55,7 @@ function brunch()
 {
     breakfast $*
     if [ $? -eq 0 ]; then
-        mka bandori
+        mka izumi
     else
         echo "No such item in brunch menu. Try 'breakfast'"
         return 1
@@ -81,7 +81,7 @@ function breakfast()
                 variant="userdebug"
             fi
 
-            lunch kasumi_$target-$variant
+            lunch izumi_$target-$variant
         fi
     fi
     return $?
@@ -92,7 +92,7 @@ alias bib=breakfast
 function eat()
 {
     if [ "$OUT" ] ; then
-        ZIPPATH=`ls -tr "$OUT"/Kasumi-*.zip | tail -1`
+        ZIPPATH=`ls -tr "$OUT"/Izumi-*.zip | tail -1`
         if [ ! -f $ZIPPATH ] ; then
             echo "Nothing to eat"
             return 1
@@ -723,7 +723,7 @@ function cmka() {
     if [ ! -z "$1" ]; then
         for i in "$@"; do
             case $i in
-                bandori|otapackage|systemimage)
+                izumi|bandori|otapackage|systemimage)
                     mka installclean
                     mka $i
                     ;;

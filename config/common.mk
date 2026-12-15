@@ -5,7 +5,7 @@ $(call inherit-product-if-exists, vendor/prebuilts/config.mk)
 # Bootanimation
 include vendor/kasumi/config/bootanimation.mk
 
-PRODUCT_BRAND ?= Kasumi
+PRODUCT_BRAND ?= Izumi
 
 PRODUCT_BUILD_PROP_OVERRIDES += BUILD_UTC_DATE=0
 
@@ -216,7 +216,7 @@ PRODUCT_PACKAGE_OVERLAYS += vendor/crowdin/overlay
 PRODUCT_VERSION_MAJOR ?= 1
 PRODUCT_VERSION_MINOR ?= 4
 PRODUCT_VERSION_MAINTENANCE ?= 1
-PRODUCT_VERSION_CODENAME ?= PoPiPa
+PRODUCT_VERSION_CODENAME ?= Konata
 PRODUCT_KASUMI_EXTRAVERSION :=
 
 PRODUCT_KASUMI_VARIANT :=
@@ -237,11 +237,6 @@ endif
 
 ifeq ($(KASUMI_BUILD_TYPE),auroraoss)
 PRODUCT_KASUMI_VARIANT := -AuroraOSS
-endif
-
-# Different if-else statement to simplify setting OTA URL
-ifneq ($(filter gapps auroraoss,$(KASUMI_BUILD_TYPE)),)
-PRODUCT_PROPERTY_OVERRIDES += lineage.updater.uri=https://raw.github.com/ProjectKasumi/vendor_kasumiota/kasumi-v1/$(KASUMI_BUILD_TYPE)/{device}.json
 endif
 
 TARGET_BUILD_VARIANT_ID := $(PRODUCT_KASUMI_EXTRAVERSION)$(PRODUCT_KASUMI_VARIANT)
@@ -282,8 +277,9 @@ ifdef LINEAGE_BUILDTYPE
             endif
         endif
         ifneq ($(filter OFFICIAL RELEASE,$(LINEAGE_BUILDTYPE)),)
-            ifeq (,$(wildcard ./vendor/priv/releasekey.pk8))
-                $(error Build type is offical, yet vendor/priv does not exist)
+            IZUMI_SIGNING_DIR ?= vendor/priv
+            ifeq (,$(wildcard $(IZUMI_SIGNING_DIR)/releasekey.pk8))
+                $(error Release signing requires IZUMI_SIGNING_DIR with the Izumi release keys)
             endif
         endif
     else
