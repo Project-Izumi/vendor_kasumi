@@ -338,8 +338,11 @@ else
     endif
 endif
 
+# Izumi Ocean recovery trusts only its own OTA release certificate.
+ifneq ($(TARGET_PRODUCT),izumi_ocean)
 PRODUCT_EXTRA_RECOVERY_KEYS += \
     vendor/kasumi/build/target/product/security/lineage
+endif
 
 -include vendor/materium-priv/keys/keys.mk
 
